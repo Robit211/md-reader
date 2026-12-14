@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>MD Reader</title>
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self' file:; img-src 'self' file: data: https:; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:">
+  <link rel="stylesheet" href="vendor/github.min.css" id="hljs-light">
+  <link rel="stylesheet" href="vendor/github-dark.min.css" id="hljs-dark" disabled>
+  <link rel="stylesheet" href="vendor/katex.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="read" data-theme="dark">
+  <header id="toolbar">
+    <button id="btn-new" class="tb" title="新建文档 (Ctrl+N)">新建</button>
+    <button id="btn-open" class="tb" title="打开文件 (Ctrl+O)">打开</button>
+    <button id="btn-save" class="tb" title="保存 (Ctrl+S)">保存</button>
+    <span class="sep"></span>
+    <div id="mode-switch" role="group" aria-label="视图模式">
+      <button data-mode-btn="read" class="active" title="只看渲染结果">阅读</button>
+      <button data-mode-btn="split" title="左边源码，右边预览">分屏</button>
+      <button data-mode-btn="edit" title="只看源码">编辑</button>
+    </div>
+    <span class="sep"></span>
+    <button id="btn-toc" class="tb active" title="显示 / 隐藏目录">目录</button>
+    <button id="btn-search" class="tb" title="查找 (Ctrl+F)">查找</button>
+    <button id="btn-theme" class="tb" title="切换主题：浅色 → 深色 → 跟随系统">主题</button>
+    <div class="spacer"></div>
+    <span id="file-name"></span>
+  </header>
+
+  <div id="tabbar" hidden>
+    <div id="tabs"></div>
+    <button id="tab-add" title="打开文件 (Ctrl+O)">＋</button>
+  </div>
+
+  <div id="layout">
+    <aside id="toc" hidden>
+      <div class="toc-title">目录</div>
+      <nav id="toc-list"></nav>
+    </aside>
+    <section id="preview-pane">
+      <article id="preview"></article>
+    </section>
+    <textarea id="editor" spellcheck="false" placeholder="在此编辑 Markdown…"></textarea>
+
+    <div id="searchbar" hidden>
+      <input id="search-input" placeholder="搜索本文档…" autocomplete="off" spellcheck="false">
+      <span id="search-count"></span>
+      <button id="search-prev" title="上一个 (Shift+Enter)">↑</button>
+      <button id="search-next" title="下一个 (Enter)">↓</button>
+      <button id="search-close" title="关闭 (Esc)">×</button>
+    </div>
+
+    <div id="toast" hidden>
+      <span id="toast-msg"></span>
+      <button id="toast-reload">重新加载</button>
+      <button id="toast-ignore">忽略</button>
+    </div>
+
+    <div id="welcome">
+      <div class="drop-box" id="drop-box">
+        <div class="big">📄</div>
+        <p>把 <b>.md</b> 文件拖到这里，或者</p>
+        <button id="btn-open-welcome">打开文件…</button>
+        <div id="recents"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="status">
+    <span id="status-path">未打开文件</span>
+    <span id="status-dirty"></span>
+    <span class="spacer"></span>
+    <span id="status-count"></span>
+    <span id="status-mode">阅读</span>
+  </footer>
+
+  <script src="vendor/marked.min.js"></script>
+  <script src="vendor/purify.min.js"></script>
+  <script src="vendor/highlight.min.js"></script>
+  <script src="vendor/katex.min.js"></script>
+  <script src="vendor/marked-footnote.min.js"></script>
+  <script src="vendor/marked-katex.min.js"></script>
+  <script src="vendor/marked-emoji.min.js"></script>
+  <script src="vendor/mermaid.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

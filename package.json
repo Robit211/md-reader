@@ -1,0 +1,81 @@
+{
+  "name": "md-reader",
+  "version": "0.1.0",
+  "description": "Markdown 阅读 / 编辑桌面应用",
+  "main": "main.js",
+  "author": "Robit211",
+  "license": "MIT",
+  "scripts": {
+    "postinstall": "node scripts/vendor.js",
+    "start": "electron .",
+    "dist": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts\\dist.ps1 nsis",
+    "dist:portable": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts\\dist.ps1 portable"
+  },
+  "build": {
+    "appId": "com.local.md-reader",
+    "productName": "MD Reader",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**",
+      "assets/**",
+      "!**/node_modules/**"
+    ],
+    "electronDist": "node_modules/electron/dist",
+    "fileAssociations": [
+      {
+        "ext": "md",
+        "name": "Markdown 文档",
+        "description": "Markdown 文档"
+      },
+      {
+        "ext": "markdown",
+        "name": "Markdown 文档",
+        "description": "Markdown 文档"
+      },
+      {
+        "ext": "mdown",
+        "name": "Markdown 文档",
+        "description": "Markdown 文档"
+      },
+      {
+        "ext": "mkd",
+        "name": "Markdown 文档",
+        "description": "Markdown 文档"
+      }
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "MD Reader",
+      "uninstallDisplayName": "MD Reader",
+      "artifactName": "MD-Reader-Setup-${version}.${ext}",
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "dependencies": {
+    "dompurify": "^3.5.1",
+    "gemoji": "^8.1.0",
+    "highlight.js": "^11.12.0",
+    "katex": "~0.18.10",
+    "marked": "^18.4.0",
+    "marked-emoji": "^3.0.0",
+    "marked-footnote": "^1.4.0",
+    "marked-katex-extension": "^5.1.13",
+    "mermaid": "^12.4.1"
+  },
+  "devDependencies": {
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2"
+  }
+}

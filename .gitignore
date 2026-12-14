@@ -1,0 +1,15 @@
+node_modules/
+dist/
+_缓存/
+*.log
+docs/icon-candidates/
+docs/e2e-second.md
+docs/e2e-newdoc.md
+audit-result.json
+audit-render*.png
+audit-*.log
+docs/audit-elements.md
+scripts/signing.pfx
+scripts/signing.pass
+
+docs/e2e-shots/

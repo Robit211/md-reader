@@ -1,0 +1,6 @@
+onlyBuiltDependencies:
+  - electron
+  - esbuild
+# electron-winstaller 的 install 脚本故意不放行（只有 Squirrel 安装包目标用它，
+# portable 不需要）；依赖预检会把“被忽略的脚本”当失败，按 pnpm 提示关掉 run 前预检
+verifyDepsBeforeRun: false
